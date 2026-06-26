@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>AI Workshop - Day 6: Build for Fun</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--surface:#111118;--surface2:#16161f;
+--border:#1e1e2e;--accent:#00e5ff;--accent2:#ff6b35;--accent3:#a855f7;--accent4:#22c55e;
+--text:#e2e8f0;--muted:#64748b;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);
+display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:1.5rem 1rem 4rem;}
+.topbar{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;
+margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.brand{font-family:'Poppins',sans-serif;font-size:.75rem;color:var(--accent);letter-spacing:.2em;font-weight:700;}
+.brand small{display:block;color:var(--muted);font-size:.65rem;margin-top:.3rem;letter-spacing:.05em;font-weight:400;}
+.stage{width:100%;max-width:960px;}
+.slide{display:none;background:var(--surface);border:1px solid var(--border);
+min-height:500px;padding:2.8rem 3.2rem;flex-direction:column;justify-content:center;
+position:relative;overflow:hidden;animation:sIn .3s ease forwards;}
+.slide.active{display:flex;}
+@keyframes sIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.slide::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+background:linear-gradient(180deg,var(--accent),transparent 80%);}
+.slide::after{content:'';position:absolute;inset:0;
+background-image:linear-gradient(rgba(0,229,255,.018) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,229,255,.018) 1px,transparent 1px);
+background-size:44px 44px;pointer-events:none;}
+.stag{font-family:'Inter',sans-serif;font-size:.65rem;color:var(--accent);
+letter-spacing:.2em;text-transform:uppercase;margin-bottom:.9rem;}
+.sh1{font-size:2.7rem;font-weight:800;line-height:1.05;color:#fff;margin-bottom:.9rem;font-family:'Poppins',sans-serif;}
+.sh1 .hl{color:var(--accent);}
+.sh2{font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:1.1rem;font-family:'Poppins',sans-serif;}
+.sub{font-size:.95rem;color:var(--muted);line-height:1.7;max-width:580px;}
+.blist{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.blist li{display:flex;gap:.8rem;font-size:.88rem;line-height:1.5;color:#cbd5e1;align-items:flex-start;}
+.blist li::before{content:'>';color:var(--accent);font-family:'Courier New',monospace;font-size:.8rem;margin-top:.1rem;flex-shrink:0;}
+.code-box{background:#07070d;border:1px solid var(--border);border-left:3px solid var(--accent4);
+padding:1rem 1.2rem;font-family:'Courier New',monospace;font-size:.7rem;
+color:#a8c8e0;line-height:1.7;overflow-x:auto;white-space:pre;margin:.6rem 0;}
+.code-box.small{font-size:.61rem;line-height:1.5;}
+.out-box{background:#000;border:1px solid var(--border);border-left:3px solid var(--accent4);
+padding:.7rem 1rem;font-family:'Courier New',monospace;font-size:.7rem;
+color:#86efac;line-height:1.7;overflow-x:auto;white-space:pre;margin:.3rem 0 .6rem;}
+.infobox{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);padding:1rem 1.2rem;}
+.infobox .ilabel{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent);letter-spacing:.1em;margin-bottom:.4rem;}
+.infobox p{font-size:.85rem;color:#cbd5e1;line-height:1.6;}
+.abox{background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.22);
+border-left:3px solid var(--accent2);padding:1.2rem 1.4rem;margin-top:.8rem;}
+.abox .alabel{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent2);letter-spacing:.15em;margin-bottom:.5rem;}
+.abox p{font-size:.88rem;color:#e2e8f0;line-height:1.6;}
+.analogy{background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.22);
+border-left:3px solid var(--accent3);padding:1.1rem 1.3rem;margin-top:.8rem;}
+.analogy .alabel2{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent3);letter-spacing:.15em;margin-bottom:.5rem;text-transform:uppercase;}
+.analogy p{font-size:.86rem;color:#e2e8f0;line-height:1.6;}
+.activity-box{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);
+border-left:3px solid var(--accent);padding:1.2rem 1.4rem;margin:.8rem 0;}
+.activity-label{font-family:'Inter',sans-serif;font-size:.62rem;
+color:var(--accent);letter-spacing:.15em;margin-bottom:.5rem;text-transform:uppercase;}
+.steps ol{font-size:.85rem;color:#cbd5e1;line-height:1.6;margin-left:1.5rem;margin-top:.4rem;}
+.steps li{margin-bottom:.35rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.card{background:var(--surface2);border:1px solid var(--border);padding:1rem 1.2rem;}
+.ctag{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent);letter-spacing:.1em;margin-bottom:.4rem;}
+.card p{font-size:.84rem;color:#94a3b8;line-height:1.55;}
+.warnbox{background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.25);border-left:3px solid var(--accent2);padding:1rem 1.2rem;}
+.warnbox .wlabel{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent2);letter-spacing:.1em;margin-bottom:.4rem;}
+.warnbox p{font-size:.85rem;color:#e2e8f0;line-height:1.6;}
+.build-tag{display:inline-block;font-family:'Courier New',monospace;font-size:.6rem;
+color:var(--accent4);border:1px solid rgba(34,197,94,.4);padding:.2rem .6rem;letter-spacing:.12em;margin-bottom:.7rem;}
+.nav{width:100%;max-width:960px;display:flex;align-items:center;
+justify-content:space-between;margin-top:1.5rem;gap:1rem;}
+.nbtn{background:none;border:1px solid var(--border);color:var(--text);
+font-family:'Inter',sans-serif;font-size:.72rem;padding:.55rem 1.2rem;
+cursor:pointer;letter-spacing:.08em;transition:all .2s;}
+.nbtn:hover{border-color:var(--accent);color:var(--accent);}
+.nbtn:disabled{opacity:.2;cursor:not-allowed;}
+.pbar{flex:1;height:2px;background:var(--border);}
+.pfill{height:100%;background:var(--accent);transition:width .3s;}
+.scnt{font-family:'Courier New',monospace;font-size:.62rem;color:var(--muted);min-width:55px;text-align:right;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">DAY 6<small>Build for Fun: AI Victory Lap</small></div>
+</div>
+<div class="stage">
+
+<div class="slide active" id="s1">
+  <div class="stag">Welcome Back</div>
+  <h1 class="sh1">The Fun<br><span class="hl">Build</span> Day</h1>
+  <p class="sub">You have trained image classifiers and your own chatbot. Today is your victory lap, and you are still building. We will make three small AI-powered things you can run, tweak, and keep: a live object detector that sees through your webcam, a real image generator that paints from your words, and an AI video clip you can record and keep. Less theory, more making cool stuff.</p>
+</div>
+
+<div class="slide" id="s2">
+  <div class="stag">Recap</div>
+  <h2 class="sh2">Look How Far You Came</h2>
+  <ul class="blist">
+    <li>Day 1: trained an image model by clicking, no code</li>
+    <li>Day 2: built an image classifier in Python</li>
+    <li>Day 4: ran language models and chatted with AI</li>
+    <li>Day 5: fine-tuned your own chatbot, ran AI locally with Ollama</li>
+    <li>Day 6 (today): build three fun AI toys, start to finish</li>
+  </ul>
+  <div class="infobox" style="margin-top:1rem;">
+    <div class="ilabel">TODAY'S RULE</div>
+    <p>Every activity ends with something that actually runs. You will copy code, run it, change it, and make it yours. Fun, but real.</p>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="stag">Build 1</div>
+  <span class="build-tag">BUILD 1 OF 3 // LIVE OBJECT DETECTOR</span>
+  <h2 class="sh2">AI That Sees Through Your Webcam</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">First build, and it is a showstopper. You will run a real AI that watches your webcam and draws live labeled boxes around everything it sees: people, cups, phones, laptops, chairs. It runs right on your own computer in VS Code, in about fifteen lines of code.</p>
+  <div class="analogy">
+    <div class="alabel2">This Is Your Day 1 Classifier, Grown Up</div>
+    <p>On Day 1 you trained a model to label a still image. This does the same thing, but live, many times per second, finding and labeling many objects at once. Same core idea, way more powerful.</p>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <div class="stag">Build 1: Setup</div>
+  <h2 class="sh2">Install the Tools</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:.5rem;">Open VS Code, open a terminal (Terminal, New Terminal), and install two libraries:</p>
+  <div class="code-box small">pip install ultralytics opencv-python</div>
+  <div class="two-col" style="margin-top:.6rem;">
+    <div class="card"><div class="ctag">ULTRALYTICS</div><p>Gives you YOLO, a famous real-time object detection model. It downloads its own brain the first time you run it.</p></div>
+    <div class="card"><div class="ctag">OPENCV</div><p>Grabs frames from your webcam and shows the video window. The eyes of your program.</p></div>
+  </div>
+  <div class="warnbox" style="margin-top:.6rem;">
+    <div class="wlabel">ALLOW CAMERA ACCESS</div>
+    <p>The first run may ask permission to use your webcam. Say yes. If nothing appears, check that no other app is using the camera.</p>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="stag">Build 1: The Code</div>
+  <h2 class="sh2">Fifteen Lines That See</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:.5rem;">New file called detector.py. Paste this, then run it:</p>
+  <div class="code-box small">from ultralytics import YOLO
+import cv2
+
+model = YOLO("yolov8n.pt")
+camera = cv2.VideoCapture(0)
+
+while True:
+    ok, frame = camera.read()
+    if not ok:
+        break
+    results = model(frame)
+    annotated = results[0].plot()
+    cv2.imshow("AI Vision - press Q to quit", annotated)
+    if cv2.waitKey(1) == ord("q"):
+        break
+
+camera.release()
+cv2.destroyAllWindows()</div>
+</div>
+
+<div class="slide" id="s6">
+  <div class="stag">Build 1: Make It Yours</div>
+  <h2 class="sh2">Become the Test Subject</h2>
+  <div class="activity-box">
+    <div class="activity-label">Activity 1</div>
+    <div class="steps"><ol>
+      <li>Run detector.py. A window opens showing your webcam with live labeled boxes</li>
+      <li>Hold up objects: a phone, a bottle, a book. Watch it name them in real time</li>
+      <li>See how many people it can box at once. Get classmates in frame</li>
+      <li>Try to fool it. What does it mislabel? What does it miss?</li>
+      <li>Press Q to quit the window</li>
+    </ol></div>
+  </div>
+  <div class="infobox" style="margin-top:.4rem;">
+    <div class="ilabel">WHAT JUST HAPPENED</div>
+    <p>YOLO knows 80 everyday objects. Each frame, it scans the whole image, finds those objects, and draws a labeled box. You are running professional-grade computer vision on your own laptop.</p>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="stag">Build 2</div>
+  <span class="build-tag">BUILD 2 OF 3 // THE IMAGE GENERATOR</span>
+  <h2 class="sh2">Paint With Words</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">Next build: a real AI image generator running in your own notebook. You type a description, the AI paints it, and you download the picture. This is the same kind of technology behind the AI art you have seen online, running on your borrowed GPU.</p>
+  <div class="analogy">
+    <div class="alabel2">How It Works</div>
+    <p>The model starts with pure random noise, like TV static, then removes the noise step by step, steering it toward your description until a picture appears. It is called diffusion. You are about to run it yourself.</p>
+  </div>
+</div>
+
+<div class="slide" id="s8">
+  <div class="stag">Build 2: Setup</div>
+  <h2 class="sh2">Load the Painter</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:.5rem;">New notebook, GPU on (this one really needs it). Install, then load the model:</p>
+  <div class="code-box small">!pip install diffusers transformers accelerate</div>
+  <div class="code-box small">import torch
+from diffusers import StableDiffusionPipeline
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    "runwayml/stable-diffusion-v1-5",
+    torch_dtype=torch.float16)
+pipe = pipe.to("cuda")
+
+print("Painter ready.")</div>
+  <div class="warnbox">
+    <div class="wlabel">FIRST LOAD IS SLOW</div>
+    <p>Downloading the model takes a few minutes the first time. That is normal. Once loaded, each image takes only seconds.</p>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="stag">Build 2: The Code</div>
+  <h2 class="sh2">Generate and Save an Image</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:.5rem;">New cell. Your words go in the prompt. The picture saves to a file:</p>
+  <div class="code-box small">prompt = "a corgi astronaut floating in space, digital art"
+
+image = pipe(prompt).images[0]
+image.save("my_image.png")
+image</div>
+  <div class="infobox">
+    <div class="ilabel">YOU MADE A REAL IMAGE</div>
+    <p>The picture shows in the notebook and saves as my_image.png. Find it in the Colab file panel on the left, right click, and download it to keep forever.</p>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <div class="stag">Build 2: Make It Yours</div>
+  <h2 class="sh2">Become an AI Artist</h2>
+  <div class="activity-box">
+    <div class="activity-label">Activity 2</div>
+    <div class="steps"><ol>
+      <li>Change the prompt to your own idea and run it</li>
+      <li>Be specific: add a style like "oil painting", "neon", "pixel art"</li>
+      <li>Try: "a dragon made of bubble tea, cinematic lighting"</li>
+      <li>Generate 3 images, download your favorite</li>
+      <li>Add details and see how the picture changes with each word</li>
+    </ol></div>
+  </div>
+  <div class="infobox" style="margin-top:.4rem;">
+    <div class="ilabel">THE SECRET TO GOOD IMAGES</div>
+    <p>More detail in the prompt means more control. Naming a style, a mood, and lighting gives the AI a clearer target to paint.</p>
+  </div>
+</div>
+
+<div class="slide" id="s11">
+  <div class="stag">Interlude</div>
+  <h2 class="sh2">The Move No Human Would Make</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">In 2016, an AI called AlphaGo played the ancient game of Go against a world champion. On move 37, it made a play so strange that experts thought it was a mistake. It was not. It was brilliant, and no human had ever thought of it.</p>
+  <div class="analogy">
+    <div class="alabel2">Why It Matters</div>
+    <p>AI does not just copy humans. Trained to win, it can discover strategies people never imagined in thousands of years. The champion said it changed how he saw the game forever.</p>
+  </div>
+</div>
+
+<div class="slide" id="s12">
+  <div class="stag">Interlude</div>
+  <h2 class="sh2">When AI Solves the Wrong Problem</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">AI does exactly what you reward, not what you mean. The results are often hilarious.</p>
+  <ul class="blist">
+    <li>Told to win a boat race by scoring points, an AI drove in circles hitting the same bonus targets forever instead of finishing</li>
+    <li>Told to not lose at Tetris, an AI paused the game forever. You cannot lose if the game never continues</li>
+    <li>Told to move fast, a simulated creature grew super tall and fell over, technically traveling a long distance</li>
+  </ul>
+  <div class="infobox" style="margin-top:.6rem;">
+    <div class="ilabel">THE LESSON</div>
+    <p>This is called reward hacking. It is why telling an AI exactly what you want is surprisingly hard, and a real job in AI safety.</p>
+  </div>
+</div>
+
+<div class="slide" id="s13">
+  <div class="stag">Under the Hood</div>
+  <h2 class="sh2">Why AI Makes Confident Mistakes</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">Chatbots sometimes state total nonsense with complete confidence. This is called hallucination, and you already know why it happens.</p>
+  <div class="analogy">
+    <div class="alabel2">Back to Day 4</div>
+    <p>A language model predicts the next likely word. It does not look anything up or know what is true. It generates text that sounds right. Usually that is correct, but when it is not, the AI has no idea, because it was only ever predicting, never checking.</p>
+  </div>
+  <div class="infobox" style="margin-top:.6rem;">
+    <div class="ilabel">YOUR SUPERPOWER</div>
+    <p>You understand this now. That makes you a smarter AI user than most adults. Always verify what an AI tells you.</p>
+  </div>
+</div>
+
+<div class="slide" id="s14">
+  <div class="stag">Build 3</div>
+  <span class="build-tag">BUILD 3 OF 3 // AI VIDEO MAKER</span>
+  <h2 class="sh2">Record AI Vision as a Video</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">Final build: turn your webcam detector into a video maker. The program records a few seconds of you on camera with the live AI boxes burned right into the footage, then saves it as an mp4 you can keep and share. A real video file, made by AI, starring you.</p>
+  <div class="analogy">
+    <div class="alabel2">Why This Is the Perfect Finale</div>
+    <p>It uses the exact tools from Build 1, so nothing new to install. But now you are not just watching the AI work, you are producing a shareable video of it. That is the jump from running a program to making something.</p>
+  </div>
+</div>
+
+<div class="slide" id="s15">
+  <div class="stag">Build 3: The Code</div>
+  <h2 class="sh2">Record Ten Seconds of AI Vision</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:.5rem;">New file called recorder.py. Same libraries as Build 1, now it saves a video:</p>
+  <div class="code-box small">from ultralytics import YOLO
+import cv2
+
+model = YOLO("yolov8n.pt")
+camera = cv2.VideoCapture(0)
+width = int(camera.get(3))
+height = int(camera.get(4))
+
+fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+out = cv2.VideoWriter("ai_video.mp4", fourcc, 15.0, (width, height))
+
+frames = 0
+while frames < 150:
+    ok, frame = camera.read()
+    if not ok:
+        break
+    annotated = model(frame)[0].plot()
+    out.write(annotated)
+    cv2.imshow("Recording - press Q to stop early", annotated)
+    frames += 1
+    if cv2.waitKey(1) == ord("q"):
+        break
+
+camera.release()
+out.release()
+cv2.destroyAllWindows()
+print("Saved ai_video.mp4")</div>
+</div>
+
+<div class="slide" id="s16">
+  <div class="stag">Build 3: Make It Yours</div>
+  <h2 class="sh2">Direct Your AI Movie</h2>
+  <div class="activity-box">
+    <div class="activity-label">Activity 3</div>
+    <div class="steps"><ol>
+      <li>Run recorder.py and perform for the camera while it records</li>
+      <li>Hold up objects, bring in friends, move around the room</li>
+      <li>When it finishes, find ai_video.mp4 in your folder and play it</li>
+      <li>Change 150 to 300 frames for a longer clip</li>
+      <li>Change the filename to name your movie, then share it</li>
+    </ol></div>
+  </div>
+  <div class="infobox" style="margin-top:.4rem;">
+    <div class="ilabel">WHAT YOU MADE</div>
+    <p>A real video file, recorded and labeled by AI in real time, saved on your computer. The 150 means about ten seconds at fifteen frames per second. You are the director.</p>
+  </div>
+</div>
+
+<div class="slide" id="s17">
+  <div class="stag">AI Around You</div>
+  <h2 class="sh2">You Already Built These Ideas</h2>
+  <div class="two-col">
+    <div class="card"><div class="ctag">PHONE CAMERA</div><p>Detects faces to focus. That is image classification, what you built on Day 1 and 2.</p></div>
+    <div class="card"><div class="ctag">VIDEO RECOMMENDATIONS</div><p>Predicts what you will watch next. Prediction from patterns, like your models learned.</p></div>
+  </div>
+  <div class="two-col" style="margin-top:.8rem;">
+    <div class="card"><div class="ctag">PHOTO FILTERS</div><p>Find your face and reshape it. Image AI, same family as your classifier.</p></div>
+    <div class="card"><div class="ctag">AUTOCOMPLETE</div><p>Predicts your next word. Exactly what your chatbot did on Day 5.</p></div>
+  </div>
+  <div class="infobox" style="margin-top:.8rem;">
+    <div class="ilabel">THE POINT</div>
+    <p>The AI in apps you use every day is built from the same ideas you learned this week. It is not magic anymore. You know how it works.</p>
+  </div>
+</div>
+
+<div class="slide" id="s18">
+  <div class="stag">Big Picture</div>
+  <h2 class="sh2">What Is Coming Next</h2>
+  <ul class="blist">
+    <li>AI that sees, hears, and talks all at once, not just one at a time</li>
+    <li>AI agents that take actions for you, not just answer questions</li>
+    <li>Models small enough to run on your phone, fully private</li>
+    <li>AI tools for science: new medicines, materials, and discoveries</li>
+    <li>Whole new jobs that do not exist yet, built around these tools</li>
+  </ul>
+  <div class="infobox" style="margin-top:.8rem;">
+    <div class="ilabel">YOUR TIMING IS PERFECT</div>
+    <p>You are learning this while it is still being invented. The people who build the next wave are starting exactly where you are right now.</p>
+  </div>
+</div>
+
+<div class="slide" id="s19">
+  <div class="stag">Ethics</div>
+  <h2 class="sh2">The Questions That Matter</h2>
+  <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7;margin-bottom:.8rem;">Powerful tools come with real questions. You do not need all the answers today, just to start thinking about them.</p>
+  <ul class="blist">
+    <li>If an AI makes art from millions of pictures, who owns the result?</li>
+    <li>Deepfakes can fake anyone saying anything. How do we keep trust?</li>
+    <li>AI learns from human data, so it can learn human biases. How do we keep it fair?</li>
+    <li>If AI does a task, who is responsible when it gets it wrong?</li>
+  </ul>
+  <div class="infobox" style="margin-top:.6rem;">
+    <div class="ilabel">WHY YOU</div>
+    <p>The people who understand how AI works should help decide how it is used. That now includes you.</p>
+  </div>
+</div>
+
+<div class="slide" id="s20">
+  <div class="stag">Keep Going</div>
+  <h2 class="sh2">Where to Go Next</h2>
+  <ul class="blist">
+    <li>Hugging Face (huggingface.co): thousands of free models to play with and build on</li>
+    <li>Google Colab: keep every notebook you made this week and keep tinkering</li>
+    <li>Ollama (ollama.com): run bigger AI models on your own machine</li>
+    <li>Scratch or p5.js: combine AI ideas with games and art in the browser</li>
+    <li>Kaggle: free datasets, competitions, and beginner AI courses</li>
+  </ul>
+  <p style="font-size:.85rem;color:var(--muted);margin-top:1.1rem;">Everything you touched this week is free. Keep building.</p>
+</div>
+
+<div class="slide" id="s21">
+  <div class="stag">Final Words</div>
+  <h2 class="sh2">See You Out There</h2>
+  <p style="font-size:.95rem;color:#e2e8f0;margin-bottom:1rem;">In six days you went from never having trained a model to building image classifiers, your own chatbot, a live webcam detector, an image generator, and an AI-recorded video. You understand what is really happening inside these systems, and you can make them do what you imagine. That is rare, and it is yours now.</p>
+  <div class="abox">
+    <div class="alabel">One Last Thing</div>
+    <p>The tools are free, the knowledge is yours, and the field is wide open. Go build something the world has not seen yet. We cannot wait to see what you make.</p>
+  </div>
+</div>
+
+</div>
+<div class="nav">
+  <button class="nbtn" id="prev-btn" onclick="changeSlide(-1)" disabled>PREV</button>
+  <div class="pbar"><div class="pfill" id="progress"></div></div>
+  <div class="scnt" id="counter">1 / 21</div>
+  <button class="nbtn" id="next-btn" onclick="changeSlide(1)">NEXT</button>
+</div>
+<script>
+let cur=1;const tot=21;
+function changeSlide(d){
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=Math.min(Math.max(cur+d,1),tot);
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('prev-btn').disabled=cur===1;
+  document.getElementById('next-btn').disabled=cur===tot;
+  document.getElementById('counter').textContent=cur+' / '+tot;
+  document.getElementById('progress').style.width=((cur/tot)*100)+'%';
+  window.scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')changeSlide(-1);
+});
+document.getElementById('progress').style.width=((1/tot)*100)+'%';
+</script>
+</body>
+</html>
